@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giorno Bagno — Sabonetes Botânicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF9F5;
+    --paper:#F3EFE6;
+    --ink:#2B2620;
+    --ink-soft:#6b6258;
+    --gold:#C9A769;
+    --accent:#D97E56;
+    --accent-deep:#8C4A2E;
+    --accent-soft:#F1DCC9;
+    --ease-spring: cubic-bezier(.2,.85,.3,1.15);
+  }
+ 
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:auto; }
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Montserrat', sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3, .display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    margin:0;
+    letter-spacing:.01em;
+  }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; border:none; background:none; cursor:pointer; }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    font-weight:600;
+  }
+  ::selection{ background:var(--accent-soft); color:var(--accent-deep); }
+  :focus-visible{ outline:1.5px solid var(--accent-deep); outline-offset:3px; }
+ 
+  /* ===================== CURSOR ===================== */
+  body.has-custom-cursor, body.has-custom-cursor *{ cursor:none !important; }
+  .cursor-dot{
+    position:fixed; top:0; left:0; width:6px; height:6px; border-radius:50%;
+    background:var(--accent-deep); pointer-events:none; z-index:9999;
+    transform:translate(-50%,-50%); display:none;
+  }
+  .cursor-ring{
+    position:fixed; top:0; left:0; width:36px; height:36px; border-radius:50%;
+    border:1px solid var(--accent); pointer-events:none; z-index:9998;
+    transform:translate(-50%,-50%); display:none; align-items:center; justify-content:center;
+    transition: width .35s var(--ease-spring), height .35s var(--ease-spring),
+                border-radius .3s ease, background-color .3s ease, border-color .3s ease;
+  }
+  body.has-custom-cursor .cursor-dot, body.has-custom-cursor .cursor-ring{ display:flex; }
+  .cursor-ring.is-active{ width:58px; height:58px; background:var(--accent-soft); }
+  .cursor-ring.is-label{ width:104px; height:42px; border-radius:30px; background:var(--accent); border-color:var(--accent); }
+  .cursor-label{
+    opacity:0; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--cream); white-space:nowrap; transition:opacity .2s ease .08s;
+  }
+  .cursor-ring.is-label .cursor-label{ opacity:1; }
+  #ink-canvas{ position:fixed; inset:0; pointer-events:none; z-index:5; }
+ 
+  [data-magnetic]{ will-change:transform; }
+  @media (prefers-reduced-motion: no-preference){
+    [data-magnetic]{ transition:transform .65s var(--ease-spring); }
+  }
+ 
+  /* ===================== HEADER ===================== */
+  .site-header{
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 5vw; transition:background-color .4s ease, backdrop-filter .4s ease, padding .4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+    background:rgba(250,249,245,.4);
+    backdrop-filter:blur(8px) saturate(130%);
+    -webkit-backdrop-filter:blur(8px) saturate(130%);
+  }
+  .site-header.is-scrolled{
+    background:rgba(250,249,245,.78);
+    backdrop-filter:blur(16px) saturate(170%);
+    -webkit-backdrop-filter:blur(16px) saturate(170%);
+    padding:14px 5vw;
+    border-color:rgba(43,38,32,.08);
+  }
+  .logo{ font-family:'Cormorant Garamond', serif; font-size:22px; letter-spacing:.08em; }
+  .logo em{ font-style:italic; color:var(--accent-deep); }
+  .site-nav{ display:flex; gap:34px; }
+  .site-nav a{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; position:relative; }
+  .site-nav a::after{
+    content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px; background:var(--accent-deep);
+    transition:width .35s ease;
+  }
+  .site-nav a:hover::after{ width:100%; }
+  @media (max-width: 760px){ .site-nav{ display:none; } }
+ 
+  /* ===================== HERO ===================== */
+  .hero-track{ position:relative; height:400vh; }
+  .hero-sticky{
+    position:sticky; top:0; height:100vh; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+    background:
+      radial-gradient(ellipse at 20% 20%, var(--accent-soft) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 85%, var(--accent-soft) 0%, transparent 50%),
+      var(--cream);
+    transition:background .6s ease;
+  }
+  .hero-intro{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; gap:18px; will-change:opacity, transform;
+  }
+  .hero-intro .eyebrow{ opacity:.85; }
+  .hero-intro h1{ font-size:clamp(38px, 7vw, 88px); font-style:italic; line-height:1.02; }
+  .hero-intro p{ font-size:13px; letter-spacing:.06em; color:var(--ink-soft); max-width:380px; }
+ 
+  .hero-stage{
+    position:absolute; inset:0; display:grid; grid-template-columns: 1fr 1fr;
+    align-items:center; padding:0 6vw; opacity:0; will-change:opacity;
+    pointer-events:none;
+  }
+  @media (max-width: 860px){ .hero-stage{ grid-template-columns:1fr; } }
+ 
+  .configurator{ max-width:380px; }
+  .configurator .eyebrow{ display:block; margin-bottom:10px; }
+  .configurator h2{ font-size:clamp(28px,3.4vw,40px); font-style:italic; margin-bottom:16px; }
+  .configurator p.desc{ font-size:13px; color:var(--ink-soft); line-height:1.7; margin-bottom:26px; }
+ 
+  .frag-picker{ display:flex; gap:10px; margin-bottom:26px; flex-wrap:wrap; }
+  .frag-chip{
+    width:34px; height:34px; border-radius:50%; border:2px solid var(--cream);
+    box-shadow:0 0 0 1px rgba(43,38,32,.18); cursor:pointer; position:relative;
+  }
+  .frag-chip.is-active{ box-shadow:0 0 0 2px var(--ink); }
+  .frag-chip .tip{
+    position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    font-size:10px; letter-spacing:.05em; white-space:nowrap; background:var(--ink); color:var(--cream);
+    padding:5px 9px; border-radius:3px; opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .frag-chip:hover .tip{ opacity:1; }
+ 
+  .size-picker{ display:flex; gap:10px; margin-bottom:26px; }
+  .size-opt{
+    padding:9px 16px; font-size:11px; letter-spacing:.08em; border:1px solid rgba(43,38,32,.25); border-radius:30px;
+  }
+  .size-opt.is-active{ border-color:var(--ink); background:var(--ink); color:var(--cream); }
+ 
+  .cta-add{
+    display:inline-flex; align-items:center; gap:10px; padding:15px 28px;
+    background:var(--ink); color:var(--cream); font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    border-radius:8px;
+    transition:transform .25s var(--ease-spring), box-shadow .25s ease;
+  }
+  .cta-add:hover{
+    transform:translateY(-2px);
+    box-shadow:0 4px 16px rgba(43,38,32,.15);
+  }
+  .cta-add .price{ opacity:.65; }
+  .toast{
+    margin-top:14px; font-size:11px; color:var(--accent-deep); opacity:0; transition:opacity .4s ease; letter-spacing:.04em;
+  }
+  .toast.is-shown{ opacity:1; }
+ 
+  .soap-zone{ position:relative; height:100%; display:flex; align-items:center; justify-content:center; perspective:1000px; }
+  .soap-3d{ width:min(46vw, 420px); transform-style:preserve-3d; will-change:transform; position:relative; z-index:2; }
+  .soap-3d svg{ width:100%; height:auto; display:block; overflow:visible; position:relative; z-index:2; }
+  .slab{ fill:var(--accent); transition:fill .5s ease; }
+  .slab-mid{ fill:var(--accent-deep); }
+  .leaf{ fill:none; stroke:var(--gold); stroke-width:1; opacity:.55; }
+
+  /* Soap halo ring */
+  .soap-halo{
+    position:absolute; top:50%; left:50%; width:320px; height:320px;
+    border-radius:50%; border:1px solid var(--accent-soft);
+    transform:translate(-50%,-50%); opacity:.35; z-index:1;
+    box-shadow: 0 0 60px rgba(201,167,105,.08), inset 0 0 40px rgba(201,167,105,.04);
+    animation: haloBreathe 6s ease-in-out infinite;
+  }
+  @keyframes haloBreathe{
+    0%,100%{ transform:translate(-50%,-50%) scale(1); opacity:.35; }
+    50%{ transform:translate(-50%,-50%) scale(1.04); opacity:.45; }
+  }
+  .soap-halo::after{
+    content:''; position:absolute; inset:24px; border-radius:50%;
+    border:1px solid var(--accent-soft); opacity:.5;
+  }
+
+  /* Floating dots */
+  .hero-dots{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  .hero-dot{
+    position:absolute; width:4px; height:4px; border-radius:50%; background:var(--gold); opacity:.2;
+    animation:dotFloat 6s ease-in-out infinite;
+  }
+  .hero-dot:nth-child(2){ width:3px; height:3px; opacity:.15; animation-delay:-2s; animation-duration:8s; }
+  .hero-dot:nth-child(3){ width:5px; height:5px; opacity:.12; animation-delay:-4s; animation-duration:7s; }
+  .hero-dot:nth-child(4){ width:3px; height:3px; opacity:.18; animation-delay:-1s; animation-duration:9s; }
+  .hero-dot:nth-child(5){ width:4px; height:4px; opacity:.1; animation-delay:-3s; animation-duration:6.5s; }
+  .hero-dot:nth-child(6){ width:3px; height:3px; opacity:.14; animation-delay:-5s; animation-duration:7.5s; }
+  @keyframes dotFloat{
+    0%,100%{ transform:translateY(0) scale(1); opacity:.15; }
+    50%{ transform:translateY(-18px) scale(1.3); opacity:.3; }
+  }
+
+  /* Fragrance name label under soap */
+  .soap-label{
+    text-align:center; margin-top:12px; position:relative; z-index:2;
+    transition: width 0.6s cubic-bezier(0.2, 0.85, 0.3, 1.15);
+    overflow: visible;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .soap-label span{
+    font-family:'Cormorant Garamond',serif; font-size:14px; font-style:italic;
+    color:var(--ink-soft); letter-spacing:.12em; opacity:.6;
+    transition:opacity .4s ease, transform .4s ease;
+    display:inline-block;
+  }
+  .soap-label span.is-fading{
+    opacity:0; transform:translateY(6px);
+  }
+ 
+  /* ===================== SECTIONS GENERIC ===================== */
+  section{
+    position:relative; padding:140px 7vw;
+    background:
+      radial-gradient(ellipse at 8% 80%, rgba(241,220,201,.22) 0%, transparent 50%),
+      radial-gradient(ellipse at 92% 15%, rgba(241,220,201,.16) 0%, transparent 45%),
+      var(--cream);
+  }
+  .section-head{ max-width:560px; margin:0 auto 64px; text-align:center; }
+  .section-head h2{ font-size:clamp(30px,4vw,46px); font-style:italic; margin-top:12px; }
+  .section-head p{ font-size:13.5px; color:var(--ink-soft); line-height:1.7; margin-top:14px; }
+ 
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+ 
+  /* ===================== BENTO ===================== */
+  .bento{
+    max-width:1100px; margin:0 auto; display:grid;
+    grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2, 220px);
+    gap:16px;
+  }
+  .bento-card{
+    border-radius:16px; padding:30px; position:relative; overflow:hidden;
+    border:1px solid rgba(43,38,32,.07); background:var(--paper);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    box-shadow:0 2px 16px rgba(43,38,32,.04);
+    transition:transform .35s var(--ease-spring), box-shadow .35s ease;
+  }
+  .bento-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 28px rgba(43,38,32,.08);
+  }
+  .bento-card h3{ font-size:22px; font-style:italic; margin-bottom:8px; }
+  .bento-card p{ font-size:12.5px; color:var(--ink-soft); line-height:1.6; }
+  .bento-card .num{ position:absolute; top:22px; right:26px; font-family:'Cormorant Garamond',serif; font-size:13px; color:var(--gold); letter-spacing:.1em; }
+  .bento-card .bento-icon{
+    position:absolute; top:18px; left:24px; width:36px; height:36px; opacity:.25;
+  }
+  .bento-card .bento-icon svg{ width:100%; height:100%; }
+  .bento-2 .bento-icon{ opacity:.2; }
+  .bento-1{ grid-column:1 / span 2; grid-row:1;
+    background: linear-gradient(135deg, var(--paper) 0%, var(--accent-soft) 100%);
+  }
+  .bento-2{ grid-column:3; grid-row:1 / span 2; background:var(--ink); color:var(--cream);
+    background: linear-gradient(160deg, var(--ink) 0%, #3d3530 100%);
+  }
+  .bento-2 p{ color:rgba(250,249,245,.65); }
+  .bento-3{ background: linear-gradient(135deg, var(--paper) 0%, rgba(201,167,105,.08) 100%); }
+  .bento-4{ background: linear-gradient(135deg, var(--paper) 0%, var(--accent-soft) 60%); }
+  .bento-3{ grid-column:1; grid-row:2; }
+  .bento-4{ grid-column:2; grid-row:2; }
+  @media (max-width: 860px){
+    .bento{ grid-template-columns:1fr; grid-template-rows:none; }
+    .bento-1,.bento-2,.bento-3,.bento-4{ grid-column:1; grid-row:auto; height:240px; }
+  }
+ 
+  /* ===================== NOTES / TABS ===================== */
+  .tabs{ display:flex; justify-content:center; gap:6px; margin-bottom:48px; }
+  .tab{
+    padding:11px 22px; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    border:1px solid rgba(43,38,32,.18); border-radius:30px;
+  }
+  .tab.is-active{ background:var(--ink); color:var(--cream); border-color:var(--ink); }
+  .note-grid{ max-width:900px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  @media (max-width:760px){ .note-grid{ grid-template-columns:1fr; } }
+  .note-card{
+    border:1px solid rgba(43,38,32,.08); padding:24px 22px; border-radius:14px;
+    background:var(--paper); box-shadow:0 2px 12px rgba(43,38,32,.03);
+    transition:transform .3s var(--ease-spring), box-shadow .3s ease;
+  }
+  .note-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(43,38,32,.07);
+  }
+  .note-card h4{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:19px; margin-bottom:6px; }
+  .note-card .acorde{ font-size:11px; color:var(--ink-soft); margin-bottom:14px; }
+  .intensity{ height:3px; background:rgba(43,38,32,.1); border-radius:2px; overflow:hidden; }
+  .intensity span{ display:block; height:100%; background:var(--accent); transition:background .5s ease; }
+ 
+  /* ===================== QUIZ ===================== */
+  .quiz-card{
+    max-width:620px; margin:0 auto; border:1px solid rgba(43,38,32,.08); border-radius:20px;
+    padding:48px 44px; background:var(--paper); text-align:center;
+    box-shadow:0 4px 24px rgba(43,38,32,.05);
+  }
+  .quiz-step{ display:none; }
+  .quiz-step.is-active{ display:block; }
+  .quiz-card h3{ font-size:24px; font-style:italic; margin-bottom:26px; }
+  .quiz-options{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .quiz-opt{
+    padding:13px 20px; font-size:12px; letter-spacing:.05em; border:1px solid rgba(43,38,32,.25);
+    border-radius:30px;
+  }
+  .quiz-opt:hover{ border-color:var(--ink); }
+  .quiz-result{ display:none; }
+  .quiz-result.is-active{ display:block; }
+  .quiz-result .frag-name{ font-size:30px; font-style:italic; margin:14px 0 10px; color:var(--accent-deep); }
+  .quiz-restart{ margin-top:20px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); text-decoration:underline; }
+ 
+  /* ===================== PROCESS ===================== */
+  .process-list{ max-width:780px; margin:0 auto; position:relative; display:flex; flex-direction:column; gap:20px; padding-left:46px; }
+  .process-list::before{
+    content:''; position:absolute; left:20px; top:0; bottom:0; width:1px;
+    background:linear-gradient(to bottom, transparent, var(--gold), var(--accent), var(--gold), transparent);
+    opacity:.35;
+  }
+  .process-step{
+    display:grid; grid-template-columns:60px 1fr; gap:24px; padding:28px 30px;
+    border:1px solid rgba(43,38,32,.07); border-radius:16px; background:var(--paper);
+    box-shadow:0 2px 12px rgba(43,38,32,.03); position:relative;
+    transition:transform .35s var(--ease-spring), box-shadow .35s ease;
+  }
+  .process-step:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 24px rgba(43,38,32,.08);
+  }
+  .process-step::before{
+    content:''; position:absolute; left:-34px; top:36px; width:10px; height:10px;
+    border-radius:50%; border:2px solid var(--gold); background:var(--cream);
+  }
+  .process-step:last-child{ border-bottom:1px solid rgba(43,38,32,.07); }
+  .process-step .num{ font-family:'Cormorant Garamond',serif; font-style:italic; font-size:40px; color:var(--gold); }
+  .process-step h4{ font-size:21px; font-style:italic; margin-bottom:8px; }
+  .process-step p{ font-size:13px; color:var(--ink-soft); line-height:1.7; max-width:480px; }
+  .process-step .step-icon{ position:absolute; top:20px; right:24px; width:32px; height:32px; opacity:.15; }
+  .process-step .step-icon svg{ width:100%; height:100%; }
+ 
+  /* ===================== FOOTER ===================== */
+  footer{
+    padding:60px 7vw 40px; border-top:1px solid rgba(43,38,32,.1); text-align:center;
+  }
+  footer .logo{ display:block; margin-bottom:10px; }
+  footer p{ font-size:11px; color:var(--ink-soft); letter-spacing:.05em; }
+</style>
+</head>
+<body>
+ 
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"><span class="cursor-label">Perfumar</span></div>
+  <canvas id="ink-canvas"></canvas>
+ 
+  <header class="site-header" id="siteHeader">
+    <a href="#" class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">GIORNO <em>BAGNO</em> <span style="font-size: 11px; font-weight: 300; opacity: 0.6; letter-spacing: 0.05em; margin-left: 8px; font-family: 'Montserrat', sans-serif; text-transform: uppercase; vertical-align: middle;">(Henrique Dias - Teste)</span></a>
+    <nav class="site-nav">
+      <a href="#beneficios">Herança</a>
+      <a href="#notas">Sinfonia</a>
+      <a href="#descobridor">Descobridor</a>
+      <a href="#processo">O Ofício</a>
+    </nav>
+  </header>
+ 
+  <!-- ===================== HERO ===================== -->
+  <div class="hero-track" id="heroTrack">
+    <div class="hero-sticky" id="heroSticky">
+ 
+      <div class="hero-intro" id="heroIntro">
+        <span class="eyebrow">Coleção Botânica · Edição Sândalo Imperial</span>
+        <h1 class="display">Ritual de Sândalo Imperial</h1>
+        <p>Role para revelar o sabonete — prensado três vezes à mão, em tradição genovesa de saboeiros.</p>
+      </div>
+ 
+      <div class="hero-stage" id="heroStage">
+        <div class="configurator">
+          <span class="eyebrow">Escolha sua fragrância</span>
+          <h2 class="display">O ritual começa<br>na sua mão</h2>
+          <p class="desc">Cinco extrações botânicas, cada uma com sua própria temperatura de cor. Toque para sentir a barra mudar.</p>
+ 
+          <div class="frag-picker" id="fragPicker"></div>
+ 
+          <div class="size-picker">
+            <button class="size-opt is-active" data-magnetic data-size="100">100g</button>
+            <button class="size-opt" data-magnetic data-size="200">200g</button>
+          </div>
+ 
+          <button class="cta-add" id="ctaAdd" data-magnetic>
+            Adicionar ao Ritual <span class="price" id="ctaPrice">R$ 68</span>
+          </button>
+          <div class="toast" id="ctaToast">Adicionado — sua barra de Sândalo Imperial te aguarda.</div>
+        </div>
+ 
+        <div class="soap-zone" id="soapZone">
+          <!-- Floating decorative dots -->
+          <div class="hero-dots">
+            <div class="hero-dot" style="top:12%;left:8%"></div>
+            <div class="hero-dot" style="top:22%;right:14%"></div>
+            <div class="hero-dot" style="bottom:18%;left:20%"></div>
+            <div class="hero-dot" style="top:65%;right:8%"></div>
+            <div class="hero-dot" style="bottom:30%;left:6%"></div>
+            <div class="hero-dot" style="top:40%;right:22%"></div>
+          </div>
+          <div class="soap-3d" id="soap3d">
+            <!-- Halo ring behind soap, placed inside soap-3d to scale and rotate together -->
+            <div class="soap-halo"></div>
+            <svg viewBox="0 0 320 240">
+              <!-- Botanical accents -->
+              <g class="leaf" transform="translate(12,35) rotate(-12)"><path d="M0,22 Q16,0 34,22 Q16,40 0,22 Z"/></g>
+              <g class="leaf" transform="translate(278,185) rotate(22)"><path d="M0,18 Q13,0 28,18 Q13,32 0,18 Z"/></g>
+              <g class="leaf" transform="translate(265,22) rotate(8)"><path d="M0,12 Q9,0 20,12 Q9,22 0,12 Z"/></g>
+              <!-- Top soap bar -->
+              <g id="slabTop">
+                <rect class="slab" x="50" y="30" width="220" height="52" rx="26"/>
+                <rect x="64" y="38" width="110" height="5" rx="2.5" fill="rgba(255,255,255,.18)"/>
+              </g>
+              <!-- Middle bar with brand emboss -->
+              <g id="slabMid">
+                <rect class="slab slab-mid" x="50" y="92" width="220" height="56" rx="28"/>
+                <text x="160" y="126" text-anchor="middle" fill="rgba(255,255,255,.14)" font-family="'Cormorant Garamond',serif" font-size="17" font-style="italic" letter-spacing="0.18em">GIORNO</text>
+              </g>
+              <!-- Bottom soap bar -->
+              <g id="slabBottom">
+                <rect class="slab" x="50" y="158" width="220" height="52" rx="26"/>
+                <rect x="64" y="166" width="90" height="5" rx="2.5" fill="rgba(255,255,255,.12)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="soap-label"><span id="soapLabel">Sândalo Imperial</span></div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+ 
+  <!-- ===================== BENEFÍCIOS (BENTO) ===================== -->
+  <section id="beneficios">
+    <div class="section-head reveal">
+      <span class="eyebrow">Por que Giorno Bagno</span>
+      <h2 class="display">Herança feita à mão</h2>
+      <p>Quatro princípios que não negociamos desde a primeira barra, em 1947.</p>
+    </div>
+    <div class="bento">
+      <div class="bento-card bento-1 reveal">
+        <div class="bento-icon"><svg viewBox="0 0 36 36" fill="none" stroke="var(--gold)" stroke-width="1.2"><rect x="4" y="10" width="28" height="16" rx="8"/><line x1="12" y1="10" x2="12" y2="26"/><line x1="24" y1="10" x2="24" y2="26"/></svg></div>
+        <span class="num">01</span><h3>Herança Saboeira de Tripla-Prensagem</h3><p>Tradição genovesa transmitida por quatro gerações de mestres saboeiros, prensada três vezes em mármore.</p>
+      </div>
+      <div class="bento-card bento-2 reveal">
+        <div class="bento-icon"><svg viewBox="0 0 36 36" fill="none" stroke="var(--gold)" stroke-width="1.2"><path d="M18,4 Q28,14 18,32 Q8,14 18,4 Z"/><circle cx="18" cy="18" r="4"/></svg></div>
+        <span class="num">02</span><h3>Fórmula 100% Vegana</h3><p>Nenhum derivado animal — glicerina vegetal, óleos botânicos, sempre.</p>
+      </div>
+      <div class="bento-card bento-3 reveal">
+        <div class="bento-icon"><svg viewBox="0 0 36 36" fill="none" stroke="var(--gold)" stroke-width="1.2"><circle cx="18" cy="18" r="12"/><path d="M18,6 L18,12 M18,24 L18,30 M6,18 L12,18 M24,18 L30,18"/><circle cx="18" cy="18" r="4"/></svg></div>
+        <span class="num">03</span><h3>Destilação a Frio</h3><p>Óleos essenciais extraídos abaixo de 40°C, preservando cada nota.</p>
+      </div>
+      <div class="bento-card bento-4 reveal">
+        <div class="bento-icon"><svg viewBox="0 0 36 36" fill="none" stroke="var(--gold)" stroke-width="1.2"><path d="M8,28 Q8,12 18,8 Q28,12 28,28"/><line x1="8" y1="28" x2="28" y2="28"/><path d="M14,28 Q14,20 18,17 Q22,20 22,28"/></svg></div>
+        <span class="num">04</span><h3>Ritual de Spa em 3 Passos</h3><p>Espuma, aromaterapia e hidratação — um ritual diário de cinco minutos.</p>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ===================== NOTAS OLFATIVAS ===================== -->
+  <section id="notas">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sinfonia Sensorial</span>
+      <h2 class="display">A estrutura do aroma</h2>
+      <p>Como em uma fragrância de alta perfumaria, cada barra revela suas notas em camadas.</p>
+    </div>
+    <div class="tabs reveal" id="noteTabs">
+      <button class="tab is-active" data-note="saida">Notas de Saída</button>
+      <button class="tab" data-note="coracao">Notas de Coração</button>
+      <button class="tab" data-note="fundo">Notas de Fundo</button>
+    </div>
+    <div class="note-grid reveal" id="noteGrid"></div>
+  </section>
+ 
+  <!-- ===================== DESCOBRIDOR DE RITUAIS ===================== -->
+  <section id="descobridor">
+    <div class="section-head reveal">
+      <span class="eyebrow">Descobridor de Rituais</span>
+      <h2 class="display">Duas perguntas, uma fragrância</h2>
+      <p>Responda com sinceridade — não há escolha errada, só a sua.</p>
+    </div>
+    <div class="quiz-card reveal" id="quizCard">
+      <div class="quiz-step is-active" data-step="1">
+        <h3>Qual humor você busca hoje?</h3>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-mood="energia">Energia</button>
+          <button class="quiz-opt" data-mood="serenidade">Serenidade</button>
+          <button class="quiz-opt" data-mood="conforto">Conforto</button>
+          <button class="quiz-opt" data-mood="sofisticacao">Sofisticação</button>
+        </div>
+      </div>
+      <div class="quiz-step" data-step="2">
+        <h3>Que textura de aroma te atrai mais?</h3>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-texture="amadeirado">Amadeirado</button>
+          <button class="quiz-opt" data-texture="citrico">Cítrico</button>
+          <button class="quiz-opt" data-texture="floral">Floral</button>
+          <button class="quiz-opt" data-texture="especiado">Especiado</button>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <span class="eyebrow">Sua fragrância é</span>
+        <div class="frag-name" id="resultName">—</div>
+        <p id="resultDesc" style="font-size:13px;color:var(--ink-soft);max-width:420px;margin:0 auto 8px;line-height:1.7;"></p>
+        <a href="#beneficios" class="quiz-restart" id="quizRestart">Refazer o teste</a>
+      </div>
+    </div>
+  </section>
+ 
+  <!-- ===================== PROCESSO ===================== -->
+  <section id="processo">
+    <div class="section-head reveal">
+      <span class="eyebrow">O Ofício</span>
+      <h2 class="display">Tripla Prensagem</h2>
+      <p>O método clássico italiano, em três etapas que não podem ser apressadas.</p>
+    </div>
+    <div class="process-list">
+      <div class="process-step reveal">
+        <span class="num">01</span>
+        <div><h4>Saponificação a Frio</h4><p>Óleos botânicos saponificados a frio por 40 dias, preservando glicerina natural e nutrientes que o calor destruiria.</p></div>
+        <div class="step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="var(--gold)" stroke-width="1"><path d="M16,4 Q26,12 16,28 Q6,12 16,4 Z"/><path d="M11,18 Q16,14 21,18" stroke-dasharray="2 2"/></svg></div>
+      </div>
+      <div class="process-step reveal">
+        <span class="num">02</span>
+        <div><h4>Primeira e Segunda Prensagem</h4><p>A barra é compactada em prensas de mármore, eliminando bolhas de ar e refinando a textura até a densidade certa.</p></div>
+        <div class="step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="var(--gold)" stroke-width="1"><rect x="6" y="8" width="20" height="6" rx="3"/><rect x="6" y="18" width="20" height="6" rx="3"/><path d="M16,4 L16,8 M16,24 L16,28" stroke-dasharray="1 2"/></svg></div>
+      </div>
+      <div class="process-step reveal">
+        <span class="num">03</span>
+        <div><h4>Terceira Prensagem &amp; Cura</h4><p>A prensagem final sela o perfume na barra, seguida de seis semanas de cura em prateleiras de cedro.</p></div>
+        <div class="step-icon"><svg viewBox="0 0 32 32" fill="none" stroke="var(--gold)" stroke-width="1"><rect x="6" y="12" width="20" height="8" rx="4"/><path d="M12,6 Q16,2 20,6" /><path d="M12,26 Q16,30 20,26" /><line x1="16" y1="12" x2="16" y2="20" stroke-dasharray="2 2"/></svg></div>
+      </div>
+    </div>
+  </section>
+ 
+  <footer>
+    <div class="logo">GIORNO <em>BAGNO</em></div>
+    <p>Saboaria botânica · Tradição desde 1947</p>
+  </footer>
+ 
+<script>
+(function(){
+  "use strict";
+ 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+  const useFancyMotion = !reducedMotion && !isCoarsePointer;
+ 
+  let targetScale = 1.0;
+ 
+  /* ============ FRAGRANCE THEME SYSTEM ============ */
+  const FRAGRANCES = {
+    sandalo:    { name:'Sândalo Imperial',  accent:'#D97E56', deep:'#8C4A2E', soft:'#F1DCC9', rgb:'217,126,86' },
+    laranjeira: { name:'Flor de Laranjeira',accent:'#E8A23D', deep:'#9C691F', soft:'#FBE7C9', rgb:'232,162,61' },
+    gengibre:   { name:'Gengibre Selvagem', accent:'#8A8B5C', deep:'#5C5D3A', soft:'#E4E5D2', rgb:'138,139,92' },
+    magnolia:   { name:'Magnólia Nobre',    accent:'#C98A9E', deep:'#8C4C5E', soft:'#F3DDE3', rgb:'201,138,158' },
+    lavanda:    { name:'Lavanda Real',      accent:'#7F56D9', deep:'#4F3393', soft:'#E4DAF9', rgb:'127,86,217' },
+  };
+  let activeFragrance = 'sandalo';
+ 
+  function setFragrance(key){
+    if(!FRAGRANCES[key]) return;
+    activeFragrance = key;
+    const f = FRAGRANCES[key];
+    const root = document.documentElement.style;
+    root.setProperty('--accent', f.accent);
+    root.setProperty('--accent-deep', f.deep);
+    root.setProperty('--accent-soft', f.soft);
+    document.querySelectorAll('.frag-chip').forEach(c=>{
+      c.classList.toggle('is-active', c.dataset.fragrance === key);
+    });
+    document.getElementById('heroIntro').querySelector('h1').textContent = 'Ritual de ' + f.name;
+    var soapLabel = document.getElementById('soapLabel');
+    var soapLabelContainer = document.querySelector('.soap-label');
+    if(soapLabel && soapLabelContainer){
+      const oldWidth = soapLabel.offsetWidth;
+      soapLabelContainer.style.width = oldWidth + 'px';
+      soapLabel.classList.add('is-fading');
+      setTimeout(function(){
+        soapLabel.textContent = f.name;
+        soapLabelContainer.style.width = 'auto';
+        const newWidth = soapLabel.offsetWidth;
+        soapLabelContainer.style.width = oldWidth + 'px';
+        soapLabelContainer.offsetHeight; // trigger reflow
+        soapLabelContainer.style.width = newWidth + 'px';
+        soapLabel.classList.remove('is-fading');
+      }, 400);
+    }
+    renderNotes(currentNoteTab);
+  }
+ 
+  /* Build fragrance picker chips */
+  const fragPicker = document.getElementById('fragPicker');
+  Object.entries(FRAGRANCES).forEach(([key, f])=>{
+    const chip = document.createElement('button');
+    chip.className = 'frag-chip' + (key === activeFragrance ? ' is-active' : '');
+    chip.style.background = f.accent;
+    chip.dataset.fragrance = key;
+    chip.setAttribute('data-magnetic','');
+    chip.setAttribute('aria-label', f.name);
+    chip.innerHTML = '<span class="tip">'+f.name+'</span>';
+    chip.addEventListener('click', ()=> setFragrance(key));
+    fragPicker.appendChild(chip);
+  });
+ 
+  /* ============ NOTES TABS ============ */
+  const NOTES = {
+    saida:   [['Bergamota Siciliana','Cítrico, vibrante'],['Cardamomo Verde','Especiado, fresco'],['Casca de Laranja','Solar, doce']],
+    coracao: [['Sândalo do Himalaia','Amadeirado, cremoso'],['Flor de Tiaré','Floral, branco'],['Íris','Pulverulento, nobre']],
+    fundo:   [['Âmbar Dourado','Quente, resinoso'],['Musgo de Carvalho','Terroso, profundo'],['Baunilha de Madagascar','Doce, envolvente']],
+  };
+  let currentNoteTab = 'saida';
+  const noteGrid = document.getElementById('noteGrid');
+ 
+  function renderNotes(tab){
+    currentNoteTab = tab;
+    noteGrid.innerHTML = '';
+    NOTES[tab].forEach(([name, acorde], i)=>{
+      const card = document.createElement('div');
+      card.className = 'note-card';
+      const intensity = 45 + i*22;
+      card.innerHTML =
+        '<h4>'+name+'</h4>'+
+        '<div class="acorde">'+acorde+'</div>'+
+        '<div class="intensity"><span style="width:'+intensity+'%"></span></div>';
+      noteGrid.appendChild(card);
+    });
+  }
+  document.getElementById('noteTabs').addEventListener('click', e=>{
+    const tab = e.target.closest('.tab');
+    if(!tab) return;
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    renderNotes(tab.dataset.note);
+  });
+  renderNotes('saida');
+ 
+  /* ============ SIZE PICKER + CTA ============ */
+  document.querySelectorAll('.size-opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      document.querySelectorAll('.size-opt').forEach(o=>o.classList.remove('is-active'));
+      opt.classList.add('is-active');
+      document.getElementById('ctaPrice').textContent = opt.dataset.size === '200' ? 'R$ 118' : 'R$ 68';
+      targetScale = opt.dataset.size === '200' ? 1.25 : 1.0;
+    });
+  });
+  const ctaToast = document.getElementById('ctaToast');
+  document.getElementById('ctaAdd').addEventListener('click', ()=>{
+    ctaToast.classList.add('is-shown');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(()=> ctaToast.classList.remove('is-shown'), 3200);
+  });
+ 
+  /* ============ QUIZ ============ */
+  const quizScores = { sandalo:0, laranjeira:0, gengibre:0, magnolia:0, lavanda:0 };
+  const moodMap = {
+    energia:{ laranjeira:2, gengibre:2 },
+    serenidade:{ lavanda:3, magnolia:1 },
+    conforto:{ sandalo:3 },
+    sofisticacao:{ magnolia:2, sandalo:1 },
+  };
+  const textureMap = {
+    amadeirado:{ sandalo:3 },
+    citrico:{ laranjeira:3 },
+    floral:{ magnolia:3, lavanda:1 },
+    especiado:{ gengibre:3 },
+  };
+  const quizCard = document.getElementById('quizCard');
+ 
+  quizCard.querySelectorAll('[data-mood]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      Object.entries(moodMap[btn.dataset.mood]).forEach(([k,v])=> quizScores[k]+=v);
+      quizCard.querySelector('[data-step="1"]').classList.remove('is-active');
+      quizCard.querySelector('[data-step="2"]').classList.add('is-active');
+    });
+  });
+  quizCard.querySelectorAll('[data-texture]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      Object.entries(textureMap[btn.dataset.texture]).forEach(([k,v])=> quizScores[k]+=v);
+      const winner = Object.entries(quizScores).sort((a,b)=> b[1]-a[1])[0][0];
+      quizCard.querySelector('[data-step="2"]').classList.remove('is-active');
+      document.getElementById('resultName').textContent = FRAGRANCES[winner].name;
+      document.getElementById('resultDesc').textContent =
+        'A combinação das suas respostas aponta para esta fragrância. Toque para experimentar a temperatura de cor dela na barra.';
+      document.getElementById('quizResult').classList.add('is-active');
+      setFragrance(winner);
+    });
+  });
+  document.getElementById('quizRestart').addEventListener('click', (e)=>{
+    e.preventDefault();
+    Object.keys(quizScores).forEach(k=> quizScores[k]=0);
+    document.getElementById('quizResult').classList.remove('is-active');
+    quizCard.querySelector('[data-step="1"]').classList.add('is-active');
+  });
+ 
+  /* ============ HEADER ON SCROLL ============ */
+  const header = document.getElementById('siteHeader');
+  function onHeaderScroll(){
+    header.classList.toggle('is-scrolled', window.scrollY > 20);
+  }
+  window.addEventListener('scroll', onHeaderScroll, { passive:true });
+  onHeaderScroll();
+ 
+  /* ============ REVEAL ON SCROLL (IntersectionObserver) ============ */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+ 
+  /* ============ HERO SCROLL PHASES (substitui o vídeo ausente) ============ */
+  const heroTrack = document.getElementById('heroTrack');
+  const heroIntro = document.getElementById('heroIntro');
+  const heroStage = document.getElementById('heroStage');
+  const slabTop = document.getElementById('slabTop');
+  const slabBottom = document.getElementById('slabBottom');
+  const vh = () => window.innerHeight;
+ 
+  let heroTicking = false;
+  function updateHero(){
+    heroTicking = false;
+    const rect = heroTrack.getBoundingClientRect();
+    const trackHeight = heroTrack.offsetHeight - vh();
+    const scrolled = -rect.top;
+    const p = Math.min(Math.max(scrolled / trackHeight, 0), 1);
+ 
+    // Phase 1: intro fade 0 -> 0.25
+    const introP = 1 - Math.min(p / 0.25, 1);
+    heroIntro.style.opacity = introP;
+    heroIntro.style.transform = 'translateY(' + (-(1-introP) * 24) + 'px) scale(' + (1 - (1-introP)*0.04) + ')';
+    heroIntro.style.pointerEvents = introP > 0.05 ? 'auto' : 'none';
+ 
+    // Phase 2: stage 0.2 -> 0.85, fades back out 0.85 -> 1
+    let stageP;
+    if(p < 0.2) stageP = 0;
+    else if(p < 0.85) stageP = Math.min((p - 0.2) / 0.25, 1);
+    else stageP = Math.max(1 - (p - 0.85) / 0.15, 0);
+    heroStage.style.opacity = stageP;
+    heroStage.style.pointerEvents = stageP > 0.1 ? 'auto' : 'none';
+ 
+    // Soap breaking apart, tied to the same 0.2 -> 0.85 window
+    const breakP = Math.min(Math.max((p - 0.2) / 0.5, 0), 1);
+    slabTop.style.transform = 'translate(' + (-26*breakP) + 'px,' + (-14*breakP) + 'px) rotate(' + (-5*breakP) + 'deg)';
+    slabBottom.style.transform = 'translate(' + (26*breakP) + 'px,' + (14*breakP) + 'px) rotate(' + (5*breakP) + 'deg)';
+  }
+  function requestHeroUpdate(){
+    if(!heroTicking){
+      heroTicking = true;
+      requestAnimationFrame(updateHero);
+    }
+  }
+  window.addEventListener('scroll', requestHeroUpdate, { passive:true });
+  window.addEventListener('resize', requestHeroUpdate);
+  updateHero();
+ 
+  /* ============ CUSTOM CURSOR + MAGNETIC PULL + INK RIPPLES ============ */
+  /* Desabilitado em touch (não existe hover) e quando o usuário pediu menos movimento. */
+  if(useFancyMotion){
+    document.body.classList.add('has-custom-cursor');
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    const canvas = document.getElementById('ink-canvas');
+    const ctx = canvas.getContext('2d');
+ 
+    function resizeCanvas(){
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+ 
+    let mouse = { x: window.innerWidth/2, y: window.innerHeight/2 };
+    let ring = { x: mouse.x, y: mouse.y };
+    let dot = { x: mouse.x, y: mouse.y };
+    window.addEventListener('mousemove', e=>{ mouse.x = e.clientX; mouse.y = e.clientY; });
+ 
+    function cursorLoop(){
+      ring.x += (mouse.x - ring.x) * 0.16;
+      ring.y += (mouse.y - ring.y) * 0.16;
+      dot.x  += (mouse.x - dot.x)  * 0.38;
+      dot.y  += (mouse.y - dot.y)  * 0.38;
+      cursorRing.style.left = ring.x + 'px';
+      cursorRing.style.top  = ring.y + 'px';
+      cursorDot.style.left  = dot.x + 'px';
+      cursorDot.style.top   = dot.y + 'px';
+      requestAnimationFrame(cursorLoop);
+    }
+    cursorLoop();
+ 
+    document.querySelectorAll('[data-magnetic]').forEach(el=>{
+      el.addEventListener('mouseenter', ()=> cursorRing.classList.add('is-active'));
+      el.addEventListener('mouseleave', ()=>{
+        cursorRing.classList.remove('is-active');
+        el.style.transform = '';
+      });
+      el.addEventListener('mousemove', e=>{
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width/2, cy = r.top + r.height/2;
+        const dx = e.clientX - cx, dy = e.clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        const radius = 90;
+        if(dist < radius){
+          const pull = (1 - dist/radius) * 0.35;
+          el.style.transform = 'translate3d(' + (dx*pull) + 'px,' + (dy*pull) + 'px,0)';
+        } else {
+          el.style.transform = '';
+        }
+      });
+    });
+ 
+    const soapZone = document.getElementById('soapZone');
+    soapZone.addEventListener('mouseenter', ()=> cursorRing.classList.add('is-label'));
+    soapZone.addEventListener('mouseleave', ()=> cursorRing.classList.remove('is-label'));
+ 
+    /* Ink click ripples, cor sincronizada com a fragrância ativa */
+    const ripples = [];
+    document.addEventListener('click', e=>{
+      ripples.push({ x:e.clientX, y:e.clientY, r:0, alpha:0.5 });
+    });
+    function drawRipples(){
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const rgb = FRAGRANCES[activeFragrance].rgb;
+      for(let i = ripples.length - 1; i >= 0; i--){
+        const rp = ripples[i];
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(' + rgb + ',' + rp.alpha + ')';
+        ctx.lineWidth = 1.4;
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI*2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(' + rgb + ',' + (rp.alpha*0.07) + ')';
+        ctx.arc(rp.x, rp.y, rp.r*0.55, 0, Math.PI*2);
+        ctx.fill();
+        rp.r += 2.4;
+        rp.alpha -= 0.011;
+        if(rp.alpha <= 0) ripples.splice(i, 1);
+      }
+      requestAnimationFrame(drawRipples);
+    }
+    drawRipples();
+ 
+    /* ============ SABONETE 3D — MOLA AMORTECIDA (overshoot real) ============ */
+    const soap3d = document.getElementById('soap3d');
+    let target = { x:0, y:0 };
+    let rot = { x:0, y:0 };
+    let vel = { x:0, y:0 };
+    const stiffness = 0.085, damping = 0.80;
+ 
+    soapZone.addEventListener('mousemove', e=>{
+      const r = soapZone.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      target.y = px * 24;
+      target.x = -py * 16;
+    });
+    soapZone.addEventListener('mouseleave', ()=>{ target.x = 0; target.y = 0; });
+ 
+    let isHovering = false;
+    soapZone.addEventListener('mouseenter', ()=> isHovering = true);
+    soapZone.addEventListener('mouseleave', ()=> isHovering = false);
+
+    let currentScale = 1.0;
+    let scaleVel = 0.0;
+    const scaleStiffness = 0.12;
+    const scaleDamping = 0.70;
+
+    function springLoop(time){
+      // Subtle idle breathing when not hovering
+      if(!isHovering){
+        const t = time * 0.001;
+        target.x = Math.sin(t * 0.4) * 1.8;
+        target.y = Math.cos(t * 0.3) * 2.2;
+      }
+      const fx = (target.x - rot.x) * stiffness;
+      const fy = (target.y - rot.y) * stiffness;
+      vel.x = (vel.x + fx) * damping;
+      vel.y = (vel.y + fy) * damping;
+      rot.x += vel.x;
+      rot.y += vel.y;
+
+      // Spring physics for scale (tonhoin bounce)
+      const fScale = (targetScale - currentScale) * scaleStiffness;
+      scaleVel = (scaleVel + fScale) * scaleDamping;
+      currentScale += scaleVel;
+
+      soap3d.style.transform = 'scale(' + currentScale + ') rotateX(' + rot.x + 'deg) rotateY(' + rot.y + 'deg)';
+      requestAnimationFrame(springLoop);
+    }
+    springLoop(0);
+  }
+ 
+  setFragrance('sandalo');
+})();
+</script>
+</body>
+</html>

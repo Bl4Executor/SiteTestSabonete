@@ -1,0 +1,8 @@
+{
+  "name": "Giorno Bagno Sandalwood",
+  "description": "Landing Page premium e interativa do sabonete de sândalo Giorno Bagno, com design sofisticado em creme, dourado e azul marinho, apresentado em um ambiente de spa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
