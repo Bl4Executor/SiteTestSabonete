@@ -281,16 +281,32 @@
   .bento-3{ grid-column:1; grid-row:2; }
   .bento-4{ grid-column:2; grid-row:2; }
   @media (max-width: 860px){
-    /* Hero stage mobile overhaul */
+    /* Unified Mobile Layout adjustments */
+    section {
+      padding: 60px 5vw !important;
+    }
+    .section-head {
+      margin-bottom: 30px !important;
+    }
+    .section-head h2 {
+      font-size: 28px !important;
+    }
+    .section-head p {
+      font-size: 12.5px !important;
+      margin-top: 8px !important;
+      line-height: 1.6 !important;
+    }
+    /* Hero stage mobile overhaul - fits perfectly in 100vh sticky area */
     .hero-stage {
       display: flex !important;
       flex-direction: column-reverse;
       justify-content: center;
       align-items: center;
-      gap: 20px;
-      padding: 70px 6vw 20px;
+      gap: 12px;
+      padding: 55px 5vw 10px;
       text-align: center;
-      overflow-y: auto;
+      box-sizing: border-box;
+      height: 100vh;
     }
     
     .configurator {
@@ -302,75 +318,89 @@
       margin-top: 0;
     }
     
+    .configurator .eyebrow {
+      font-size: 9px;
+      margin-bottom: 4px;
+    }
+    
     .configurator h2 {
-      font-size: 24px;
-      margin-bottom: 8px;
+      font-size: 20px;
+      margin-bottom: 6px;
+      line-height: 1.2;
     }
     
     .configurator p.desc {
-      font-size: 12px;
-      line-height: 1.5;
-      margin-bottom: 16px;
-      max-width: 320px;
+      display: none !important; /* Hide description on mobile to save critical screen height */
     }
     
     .frag-picker {
       justify-content: center;
-      margin-bottom: 16px;
-      gap: 8px;
+      margin-bottom: 12px;
+      gap: 6px;
+    }
+    
+    .frag-chip {
+      width: 28px;
+      height: 28px;
     }
     
     .size-picker {
       justify-content: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .size-opt {
+      padding: 6px 14px;
+      font-size: 10px;
     }
     
     .cta-add {
       width: 100%;
-      max-width: 290px;
-      padding: 12px 20px;
-      font-size: 10.5px;
+      max-width: 260px;
+      padding: 10px 18px;
+      font-size: 10px;
       justify-content: center;
+      border-radius: 6px;
     }
     
     .toast {
-      margin-top: 8px;
-      font-size: 10px;
+      margin-top: 4px;
+      font-size: 9px;
     }
     
     /* Soap Zone Mobile Layout */
     .soap-zone {
       height: auto;
       flex-direction: column !important;
-      gap: 10px;
-      padding: 10px 0;
+      gap: 8px;
+      padding: 0;
       justify-content: center;
       align-items: center;
       width: 100%;
     }
     
     .soap-3d {
-      width: min(55vw, 240px) !important;
+      width: 140px !important;
       height: auto;
     }
     
     .soap-halo {
-      width: 200px !important;
-      height: 200px !important;
+      width: 150px !important;
+      height: 150px !important;
     }
     
     .soap-label {
-      margin-top: 6px;
+      margin-top: 4px;
       text-align: center;
       width: auto !important;
       transition: none !important;
     }
     
     .soap-label span {
-      font-size: 13px;
+      font-size: 12px;
     }
     
-    /* Bento Grid Mobile Layout */
+    /* Bento Grid Mobile Layout - resets absolute spans to prevent horizontal clipping */
     .bento {
       grid-template-columns: 1fr;
       grid-template-rows: none;
@@ -378,55 +408,68 @@
     }
     .bento-card {
       height: auto !important;
-      min-height: 170px;
-      padding: 24px;
+      min-height: 130px;
+      padding: 20px;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+    .bento-1, .bento-2, .bento-3, .bento-4 {
+      grid-column: auto !important;
+      grid-row: auto !important;
     }
     .bento-card h3 {
-      font-size: 19px;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    .bento-card p {
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .bento-card .bento-icon {
+      display: none !important; /* Hide to avoid text overlap on small widths */
     }
     
-    /* Process timeline list Mobile Layout */
+    /* Process timeline list Mobile Layout - fits text columns comfortably */
     .process-list {
-      padding-left: 28px;
-      gap: 16px;
+      padding-left: 20px;
+      gap: 12px;
     }
     .process-list::before {
-      left: 10px;
+      left: 8px;
     }
     .process-step {
       grid-template-columns: 1fr;
-      gap: 8px;
-      padding: 20px 24px;
+      gap: 4px;
+      padding: 16px 20px;
     }
     .process-step::before {
-      left: -23px;
-      top: 30px;
+      left: -16px;
+      top: 24px;
+      width: 8px;
+      height: 8px;
     }
     .process-step .num {
-      font-size: 28px;
+      font-size: 24px;
       line-height: 1;
     }
     .process-step h4 {
-      font-size: 18px;
-      margin-bottom: 4px;
+      font-size: 16px;
+      margin-bottom: 2px;
     }
     .process-step p {
-      font-size: 12.5px;
-      line-height: 1.6;
+      font-size: 12px;
+      line-height: 1.5;
     }
     .process-step .step-icon {
-      top: 16px;
-      right: 20px;
-      width: 24px;
-      height: 24px;
+      display: none !important; /* Hide to avoid overlapping text column */
     }
     
     /* Header Mobile adjustments */
     .site-header {
-      padding: 12px 5vw;
+      padding: 10px 5vw;
     }
     .logo {
-      font-size: 18px;
+      font-size: 17px;
     }
     .logo span {
       display: none;
@@ -434,18 +477,19 @@
     
     /* Quiz card mobile padding */
     .quiz-card {
-      padding: 30px 20px;
+      padding: 24px 16px;
+      border-radius: 12px;
     }
     .quiz-card h3 {
-      font-size: 20px;
-      margin-bottom: 20px;
+      font-size: 19px;
+      margin-bottom: 16px;
     }
     .quiz-opt {
-      padding: 10px 16px;
+      padding: 8px 14px;
       font-size: 11px;
     }
     .quiz-result .frag-name {
-      font-size: 24px;
+      font-size: 22px;
     }
   }
  
