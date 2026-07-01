@@ -130,7 +130,7 @@
     align-items:center; padding:0 6vw; opacity:0; will-change:opacity;
     pointer-events:none;
   }
-  @media (max-width: 860px){ .hero-stage{ grid-template-columns:1fr; } }
+  /* Mobile media queries moved to unified block below */
  
   .configurator{ max-width:380px; }
   .configurator .eyebrow{ display:block; margin-bottom:10px; }
@@ -178,7 +178,6 @@
   .slab{ fill:var(--accent); transition:fill .5s ease; }
   .slab-mid{ fill:var(--accent-deep); }
   .leaf{ fill:none; stroke:var(--gold); stroke-width:1; opacity:.55; }
-
   /* Soap halo ring */
   .soap-halo{
     position:absolute; top:50%; left:50%; width:320px; height:320px;
@@ -195,7 +194,6 @@
     content:''; position:absolute; inset:24px; border-radius:50%;
     border:1px solid var(--accent-soft); opacity:.5;
   }
-
   /* Floating dots */
   .hero-dots{ position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
   .hero-dot{
@@ -211,7 +209,6 @@
     0%,100%{ transform:translateY(0) scale(1); opacity:.15; }
     50%{ transform:translateY(-18px) scale(1.3); opacity:.3; }
   }
-
   /* Fragrance name label under soap */
   .soap-label{
     text-align:center; margin-top:12px; position:relative; z-index:2;
@@ -284,8 +281,172 @@
   .bento-3{ grid-column:1; grid-row:2; }
   .bento-4{ grid-column:2; grid-row:2; }
   @media (max-width: 860px){
-    .bento{ grid-template-columns:1fr; grid-template-rows:none; }
-    .bento-1,.bento-2,.bento-3,.bento-4{ grid-column:1; grid-row:auto; height:240px; }
+    /* Hero stage mobile overhaul */
+    .hero-stage {
+      display: flex !important;
+      flex-direction: column-reverse;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 70px 6vw 20px;
+      text-align: center;
+      overflow-y: auto;
+    }
+    
+    .configurator {
+      max-width: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 0;
+    }
+    
+    .configurator h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    
+    .configurator p.desc {
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      max-width: 320px;
+    }
+    
+    .frag-picker {
+      justify-content: center;
+      margin-bottom: 16px;
+      gap: 8px;
+    }
+    
+    .size-picker {
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    
+    .cta-add {
+      width: 100%;
+      max-width: 290px;
+      padding: 12px 20px;
+      font-size: 10.5px;
+      justify-content: center;
+    }
+    
+    .toast {
+      margin-top: 8px;
+      font-size: 10px;
+    }
+    
+    /* Soap Zone Mobile Layout */
+    .soap-zone {
+      height: auto;
+      flex-direction: column !important;
+      gap: 10px;
+      padding: 10px 0;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    
+    .soap-3d {
+      width: min(55vw, 240px) !important;
+      height: auto;
+    }
+    
+    .soap-halo {
+      width: 200px !important;
+      height: 200px !important;
+    }
+    
+    .soap-label {
+      margin-top: 6px;
+      text-align: center;
+      width: auto !important;
+      transition: none !important;
+    }
+    
+    .soap-label span {
+      font-size: 13px;
+    }
+    
+    /* Bento Grid Mobile Layout */
+    .bento {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      gap: 12px;
+    }
+    .bento-card {
+      height: auto !important;
+      min-height: 170px;
+      padding: 24px;
+    }
+    .bento-card h3 {
+      font-size: 19px;
+    }
+    
+    /* Process timeline list Mobile Layout */
+    .process-list {
+      padding-left: 28px;
+      gap: 16px;
+    }
+    .process-list::before {
+      left: 10px;
+    }
+    .process-step {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 20px 24px;
+    }
+    .process-step::before {
+      left: -23px;
+      top: 30px;
+    }
+    .process-step .num {
+      font-size: 28px;
+      line-height: 1;
+    }
+    .process-step h4 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+    .process-step p {
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    .process-step .step-icon {
+      top: 16px;
+      right: 20px;
+      width: 24px;
+      height: 24px;
+    }
+    
+    /* Header Mobile adjustments */
+    .site-header {
+      padding: 12px 5vw;
+    }
+    .logo {
+      font-size: 18px;
+    }
+    .logo span {
+      display: none;
+    }
+    
+    /* Quiz card mobile padding */
+    .quiz-card {
+      padding: 30px 20px;
+    }
+    .quiz-card h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .quiz-opt {
+      padding: 10px 16px;
+      font-size: 11px;
+    }
+    .quiz-result .frag-name {
+      font-size: 24px;
+    }
   }
  
   /* ===================== NOTES / TABS ===================== */
@@ -866,56 +1027,53 @@
       requestAnimationFrame(drawRipples);
     }
     drawRipples();
- 
-    /* ============ SABONETE 3D — MOLA AMORTECIDA (overshoot real) ============ */
-    const soap3d = document.getElementById('soap3d');
-    let target = { x:0, y:0 };
-    let rot = { x:0, y:0 };
-    let vel = { x:0, y:0 };
-    const stiffness = 0.085, damping = 0.80;
- 
-    soapZone.addEventListener('mousemove', e=>{
-      const r = soapZone.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      target.y = px * 24;
-      target.x = -py * 16;
-    });
-    soapZone.addEventListener('mouseleave', ()=>{ target.x = 0; target.y = 0; });
- 
-    let isHovering = false;
-    soapZone.addEventListener('mouseenter', ()=> isHovering = true);
-    soapZone.addEventListener('mouseleave', ()=> isHovering = false);
-
-    let currentScale = 1.0;
-    let scaleVel = 0.0;
-    const scaleStiffness = 0.12;
-    const scaleDamping = 0.70;
-
-    function springLoop(time){
-      // Subtle idle breathing when not hovering
-      if(!isHovering){
-        const t = time * 0.001;
-        target.x = Math.sin(t * 0.4) * 1.8;
-        target.y = Math.cos(t * 0.3) * 2.2;
-      }
-      const fx = (target.x - rot.x) * stiffness;
-      const fy = (target.y - rot.y) * stiffness;
-      vel.x = (vel.x + fx) * damping;
-      vel.y = (vel.y + fy) * damping;
-      rot.x += vel.x;
-      rot.y += vel.y;
-
-      // Spring physics for scale (tonhoin bounce)
-      const fScale = (targetScale - currentScale) * scaleStiffness;
-      scaleVel = (scaleVel + fScale) * scaleDamping;
-      currentScale += scaleVel;
-
-      soap3d.style.transform = 'scale(' + currentScale + ') rotateX(' + rot.x + 'deg) rotateY(' + rot.y + 'deg)';
-      requestAnimationFrame(springLoop);
-    }
-    springLoop(0);
   }
+ 
+  /* ============ SABONETE 3D — MOLA AMORTECIDA (overshoot real) ============ */
+  const soap3d = document.getElementById('soap3d');
+  let target = { x:0, y:0 };
+  let rot = { x:0, y:0 };
+  let vel = { x:0, y:0 };
+  const stiffness = 0.085, damping = 0.80;
+ 
+  const soapZone = document.getElementById('soapZone');
+  soapZone.addEventListener('mousemove', e=>{
+    const r = soapZone.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    target.y = px * 24;
+    target.x = -py * 16;
+  });
+  soapZone.addEventListener('mouseleave', ()=>{ target.x = 0; target.y = 0; });
+ 
+  let isHovering = false;
+  soapZone.addEventListener('mouseenter', ()=> isHovering = true);
+  soapZone.addEventListener('mouseleave', ()=> isHovering = false);
+  let currentScale = 1.0;
+  let scaleVel = 0.0;
+  const scaleStiffness = 0.12;
+  const scaleDamping = 0.70;
+  function springLoop(time){
+    // Subtle idle breathing when not hovering
+    if(!isHovering){
+      const t = time * 0.001;
+      target.x = Math.sin(t * 0.4) * 1.8;
+      target.y = Math.cos(t * 0.3) * 2.2;
+    }
+    const fx = (target.x - rot.x) * stiffness;
+    const fy = (target.y - rot.y) * stiffness;
+    vel.x = (vel.x + fx) * damping;
+    vel.y = (vel.y + fy) * damping;
+    rot.x += vel.x;
+    rot.y += vel.y;
+    // Spring physics for scale (tonhoin bounce)
+    const fScale = (targetScale - currentScale) * scaleStiffness;
+    scaleVel = (scaleVel + fScale) * scaleDamping;
+    currentScale += scaleVel;
+    soap3d.style.transform = 'scale(' + currentScale + ') rotateX(' + rot.x + 'deg) rotateY(' + rot.y + 'deg)';
+    requestAnimationFrame(springLoop);
+  }
+  springLoop(0);
  
   setFragrance('sandalo');
 })();
